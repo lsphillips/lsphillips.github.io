@@ -11,18 +11,16 @@
 
 	"devDependencies" :
 	{
-        "js-yaml" : "4.1.1",
-        "htmlnano" : "3.1.0",
-        "esbuild" : "0.27.3",
-        "eslint" : "9.39.2",
-        "eslint-config-protect-me-from-my-stupidity" : "16.0.0"
+        "oxlint" : "1.94.0",
+        "htmlnano" : "3.7.0"
 	},
 
 	"scripts" :
 	{
-		"lint" : "eslint \"**/*.js\"",
-		"build" : "node build.js",
-        "start" : "node build.js develop"
+		"lint" : "oxlint",
+        "lint:fix" : "oxlint --fix",
+		"build" : "bun build.js",
+        "develop" : "bun develop.js"
 	},
 
 	"repository" :

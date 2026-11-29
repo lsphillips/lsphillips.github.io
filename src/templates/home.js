@@ -1,4 +1,4 @@
-export function render ({
+export function renderHomePage ({
 	name,
 	title,
 	characterizations,
@@ -6,12 +6,7 @@ export function render ({
 	introduction,
 	links,
 	seo
-}, {
-	script,
-	stylesheet,
-	favicon,
-	image
-})
+}, paths)
 {
 	const keywords = seo.keywords.join(',');
 
@@ -29,18 +24,18 @@ export function render ({
 
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-			<link rel="icon" href="${ favicon('32x32.png') }" sizes="32x32" />
-			<link rel="icon" href="${ favicon('128x128.png') }" sizes="128x128" />
-			<link rel="icon" href="${ favicon('192x192.png') }" sizes="192x192" />
-			<link rel="icon" href="${ favicon('512x512.png') }" sizes="512x512" />
+			<link rel="icon" href="${ paths.asset('favicons/32x32.png') }" sizes="32x32" />
+			<link rel="icon" href="${ paths.asset('favicons/128x128.png') }" sizes="128x128" />
+			<link rel="icon" href="${ paths.asset('favicons/192x192.png') }" sizes="192x192" />
+			<link rel="icon" href="${ paths.asset('favicons/512x512.png') }" sizes="512x512" />
 
-			<link rel="apple-touch-icon" href="${ favicon('180x180.png') }" />
+			<link rel="apple-touch-icon" href="${ paths.asset('favicons/180x180.png') }" />
 
 			<meta name="description" content="${ seo.description }" />
 
 			<meta name="keywords" content="${ keywords }" />
 
-			<link href="${ stylesheet('index.css') }" rel="stylesheet" />
+			<link href="${ paths.asset('styles/home.css') }" rel="stylesheet" />
 
 		</head>
 
@@ -50,7 +45,7 @@ export function render ({
 
 				<div class="profile">
 					<header class="profile__header">
-						<img class="profile__avatar" src="${ image(avatar) }" alt="" />
+						<img class="profile__avatar" src="${ paths.image(avatar) }" alt="" />
 						<h1 class="profile__name">
 							${ name }
 						</h1>
@@ -93,18 +88,11 @@ export function render ({
 
 			</div>
 
-			<script type="text/javascript">
-
-				window.addEventListener('DOMContentLoaded', function ()
-				{
-					lsp.enhance({
-						characterizations : ${ JSON.stringify(characterizations) }
-					});
-				});
-
+			<script>
+				window.characterizations = ${ JSON.stringify(characterizations) }
 			</script>
 
-			<script type="text/javascript" src="${ script('index.js') }"></script>
+			<script type="module" src="${ paths.asset('scripts/home.js') }"></script>
 
 		</body>
 

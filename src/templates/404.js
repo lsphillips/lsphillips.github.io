@@ -1,13 +1,9 @@
-export function render ({
+export function render404Page ({
 	title,
 	byline,
 	excuses,
 	explanation
-}, {
-	script,
-	stylesheet,
-	favicon
-})
+}, paths)
 {
 	return `<!DOCTYPE html>
 
@@ -23,14 +19,14 @@ export function render ({
 
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-			<link rel="icon" href="${ favicon('32x32.png') }" sizes="32x32" />
-			<link rel="icon" href="${ favicon('128x128.png') }" sizes="128x128" />
-			<link rel="icon" href="${ favicon('192x192.png') }" sizes="192x192" />
-			<link rel="icon" href="${ favicon('512x512.png') }" sizes="512x512" />
+			<link rel="icon" href="${ paths.asset('favicons/32x32.png') }" sizes="32x32" />
+			<link rel="icon" href="${ paths.asset('favicons/128x128.png') }" sizes="128x128" />
+			<link rel="icon" href="${ paths.asset('favicons/192x192.png') }" sizes="192x192" />
+			<link rel="icon" href="${ paths.asset('favicons/512x512.png') }" sizes="512x512" />
 
-			<link rel="apple-touch-icon" href="${ favicon('180x180.png') }" />
+			<link rel="apple-touch-icon" href="${ paths.asset('favicons/180x180.png') }" />
 
-			<link href="${ stylesheet('404.css') }" rel="stylesheet" />
+			<link href="${ paths.asset('styles/404.css') }" rel="stylesheet" />
 
 		</head>
 
@@ -54,18 +50,11 @@ export function render ({
 
 			</div>
 
-			<script type="text/javascript">
-
-				window.addEventListener('DOMContentLoaded', function ()
-				{
-					lsp.enhance({
-						excuses : ${ JSON.stringify(excuses) }
-					});
-				});
-
+			<script>
+				window.excuses = ${ JSON.stringify(excuses) }
 			</script>
 
-			<script type="text/javascript" src="${ script('404.js') }"></script>
+			<script type="module" src="${ paths.asset('scripts/404.js') }"></script>
 
 		</body>
 

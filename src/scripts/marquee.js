@@ -48,7 +48,7 @@ async function clear (node, spacer)
 	let value;
 
 	while (
-		value = node.nodeValue.trim()
+		(value = node.nodeValue.trim())
 	)
 	{
 		// Remove character.

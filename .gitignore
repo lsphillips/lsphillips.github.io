@@ -1,9 +1,16 @@
+.env
+
 # NPM
 # -----------------
 
 /node_modules
 
-# Artifact
+# Bun
+# -----------------
+
+.bun-cache
+
+# Build
 # -----------------
 
 /website

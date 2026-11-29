@@ -1,226 +1,146 @@
 import {
-	watch
-} from 'node:fs';
-import {
-	cp
-} from 'node:fs/promises';
-import {
+	resolve,
 	join
 } from 'node:path';
 import {
-	Worker
-} from 'node:worker_threads';
+	rm
+} from 'node:fs/promises';
+import * as nano from 'htmlnano';
 import {
-	build,
-	context
-} from 'esbuild';
+	renderHomePage
+} from './src/templates/home.js';
 import {
-	readPages
-} from './src/page-reader.js';
+	render404Page
+} from './src/templates/404.js';
+import {
+	renderLlmsTxt
+} from './src/templates/llms.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-const outdir = 'website', datadir = 'data', paths = {
-	base     : '/',
-	images   : 'images',
-	js       : 'scripts',
-	css      : 'styles',
-	favicons : 'favicons'
-};
+const datadir = resolve('data');
+const outdir  = resolve('website');
+const srcdir  = resolve('src');
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-function isDeveloping ()
+function createPathBuilder ()
 {
-	return process.argv[2]?.toLowerCase() === 'develop';
-}
+	return {
 
-function observe (targets, handler)
-{
-	let working = false,
-		queuing = false;
-
-	async function work (_, path)
-	{
-		if (working)
+		asset (path)
 		{
-			queuing = true;
+			return join(srcdir, path);
+		},
 
-			return;
+		image (image)
+		{
+			return join(datadir, 'images', image);
 		}
-
-		working = true;
-		queuing = false;
-
-		if (path)
-		{
-			try
-			{
-				await handler(path);
-			}
-			catch (error)
-			{
-				console.error(error);
-			}
-		}
-
-		working = false; // eslint-disable-line require-atomic-updates
-
-		if (queuing)
-		{
-			work();
-		}
-	}
-
-	for (const target of targets)
-	{
-		watch(target, { recursive : true }, work);
-	}
-}
-
-async function renderPages ()
-{
-	console.log('Rendering pages.');
-
-	let pages, images;
-
-	async function render ()
-	{
-		({ pages, images } = await readPages(datadir));
-
-		// Copy images.
-		await cp(images, join(outdir, paths.images), {
-			recursive : true
-		});
-
-		// Because we use JS for our "templates" they will
-		// be cached. With no way to purge this cache we
-		// need to perform renders in another process.
-		//
-		// This isn't really necessary for regular builds
-		// but the performance penalty is negligible and
-		// using the same approach in all scenarios keeps
-		// this solution leaner.
-		return new Promise((resolve, reject) =>
-		{
-			const worker = new Worker(`
-				import {
-					workerData
-				} from 'node:worker_threads';
-				import {
-					renderPages
-				} from './src/page-renderer.js';
-
-				const {
-					outdir,
-					pages,
-					paths
-				} = workerData;
-
-				await renderPages(outdir, pages, {
-					paths, timestamp : Date.now()
-				});
-			`, {
-				eval : true, workerData : { outdir, pages, paths }
-			});
-
-			worker.on('error', reject);
-			worker.on('exit', resolve);
-		});
-	}
-
-	render(true);
-
-	if (
-		isDeveloping()
-	)
-	{
-		observe(['src/templates', datadir], render);
-	}
-}
-
-async function copyAssets ()
-{
-	console.log('Copying resources.');
-
-	async function copy ()
-	{
-		// Copy favicons.
-		await cp('src/resources/favicons', join(outdir, 'favicons'), {
-			recursive : true
-		});
-	}
-
-	await copy();
-
-	if (
-		isDeveloping()
-	)
-	{
-		observe(['src/resources'], copy);
-	}
-}
-
-async function buildCssAndJs ()
-{
-	console.log('Building CSS & JS.');
-
-	const config =
-	{
-		outdir,
-
-		entryPoints : [
-			'src/scripts/404.js',
-			'src/styles/404.css',
-			'src/scripts/index.js',
-			'src/styles/index.css'
-		],
-
-		bundle : true,
-
-		minify : true,
-
-		jsx : 'automatic',
-
-		target : [
-			'es2022'
-		],
-
-		format : 'iife',
-
-		globalName : 'lsp',
-
-		sourcemap : false
 	};
+}
 
-	if (
-		isDeveloping()
-	)
+async function getData (name)
+{
+	const file = join(datadir, `${name}.yaml`);
+
+	return Bun.YAML.parse(
+		await Bun.file(file).text()
+	);
+}
+
+async function minifyHtml (html)
+{
+	const result = await nano.process(html, {
+		collapseAttributeWhitespace : true,
+		collapseWhitespace          : 'aggressive',
+		deduplicateAttributeValues  : true,
+		removeComments              : 'all',
+		removeEmptyAttributes       : true,
+		removeAttributeQuotes       : false,
+		removeUnusedCss             : true,
+		minifyCss                   : false,
+		minifyJs                    : false,
+		minifyJson                  : true,
+		minifySvg                   : false,
+		minifyConditionalComments   : true,
+		removeRedundantAttributes   : true,
+		collapseBooleanAttributes   : true,
+		mergeStyles                 : false,
+		mergeScripts                : false,
+		sortAttributesWithLists     : false,
+		sortAttributes              : true,
+		minifyUrls                  : false,
+		removeOptionalTags          : false,
+		normalizeAttributeValues    : false
+	});
+
+	return result.html;
+}
+
+async function renderHtmlPages (pages)
+{
+	const entrypoints = [],
+	      files       = {};
+
+	const paths = createPathBuilder();
+
+	for (const { name, path, template } of pages)
 	{
-		const {
-			serve
-		} = await context({ ...config, sourcemap : 'linked' });
+		let entrypoint = `${path}.html`;
 
-		serve({
-			port     : 1992,
-			servedir : outdir
-		});
+		files[entrypoint] = await minifyHtml(template(
+			await getData(name), paths
+		));
 
-		console.log('Website is now available locally on port 1992.');
+		entrypoints.push(entrypoint);
 	}
-	else
-	{
-		await build(config);
-	}
+
+	await Bun.build({
+		entrypoints,
+		files,
+		outdir,
+		target : 'browser',
+		format : 'esm',
+		minify : true,
+		naming : {
+			entry : '[dir]/[name].[ext]',
+			chunk : '[hash].[ext]',
+			asset : '[hash].[ext]'
+		},
+		publicPath : '/'
+	});
+}
+
+async function renderRobotFiles ()
+{
+	const text = renderLlmsTxt(
+		await getData('home')
+	);
+
+	await Bun.write(
+		join(outdir, 'llms.txt'), text
+	);
 }
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// Render pages.
-await renderPages();
+console.log('Cleaning up existing website build...');
 
-// Copy assets.
-await copyAssets();
+await rm(outdir, {
+	recursive : true,
+	force     : true
+});
 
-// Build CSS & JS.
-await buildCssAndJs();
+console.log('Rendering HTML pages...');
+
+await renderHtmlPages([
+	{ name : 'home', path : 'index', template : renderHomePage },
+	{ name : '404',  path : '404',   template : render404Page }
+]);
+
+console.log('Rendering robot files...')
+
+await renderRobotFiles();
+
+console.log('Website built successfully.');

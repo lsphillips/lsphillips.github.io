@@ -1,4 +1,4 @@
-export function render ({
+export function renderLlmsTxt ({
 	name,
 	title,
 	introduction,

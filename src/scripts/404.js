@@ -1,10 +1,13 @@
-import { marquee } from './marquee.js';
+import {
+	marquee
+} from './marquee.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-export function enhance ({
-	excuses
-})
+window.addEventListener('DOMContentLoaded', function ()
 {
-	marquee(document.querySelector('.not-found__byline'), excuses);
-}
+	if (window.excuses)
+	{
+		marquee(document.querySelector('.not-found__byline'), window.excuses);
+	}
+});
