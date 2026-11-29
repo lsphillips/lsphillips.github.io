@@ -1,6 +1,8 @@
 import {
-	resolve,
-	join
+	dirname,
+	join,
+	relative,
+	resolve
 } from 'node:path';
 import {
 	rm
@@ -18,24 +20,39 @@ import {
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-const datadir = resolve('data');
-const outdir  = resolve('website');
-const srcdir  = resolve('src');
+const datadir = './data';
+const outdir  = './website';
+const srcdir  = './src';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-function createPathBuilder ()
+function createPathBuilder (entrypoint)
 {
+	function reference (file)
+	{
+		const path = relative(
+			dirname(entrypoint), file
+		);
+
+		// Mark local file paths as relative so Bun doesn't
+		// treat them as package names.
+		return path.startsWith('.') ? path : `./${path}`;
+	}
+
 	return {
 
-		asset (path)
+		asset (file)
 		{
-			return join(srcdir, path);
+			return reference(
+				join(srcdir, file)
+			);
 		},
 
 		image (image)
 		{
-			return join(datadir, 'images', image);
+			return reference(
+				join(datadir, 'images', image)
+			);
 		}
 	};
 }
@@ -83,14 +100,12 @@ async function renderHtmlPages (pages)
 	const entrypoints = [],
 	      files       = {};
 
-	const paths = createPathBuilder();
-
 	for (const { name, path, template } of pages)
 	{
-		let entrypoint = `${path}.html`;
+		let entrypoint = resolve(`${path}.html`);
 
 		files[entrypoint] = await minifyHtml(template(
-			await getData(name), paths
+			await getData(name), createPathBuilder(entrypoint)
 		));
 
 		entrypoints.push(entrypoint);

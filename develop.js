@@ -1,15 +1,12 @@
 import {
-	resolve
-} from 'node:path';
-import {
 	watch
 } from 'node:fs';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-const datadir = resolve('data');
-const outdir  = resolve('website');
-const srcdir  = resolve('src');
+const datadir = './data';
+const outdir  = './website';
+const srcdir  = './src';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
