@@ -40,7 +40,7 @@ function observe (targets, handler)
 
 		if (queuing)
 		{
-			work();
+			await work();
 		}
 	}
 
