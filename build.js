@@ -1,10 +1,7 @@
 import {
-	dirname,
 	join,
-	relative,
-	resolve
+	posix
 } from 'node:path';
-import assert from 'node:assert/strict';
 import {
 	rm
 } from 'node:fs/promises';
@@ -21,33 +18,18 @@ const srcdir  = './src';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-function createPathBuilder (entrypoint)
+function createPathBuilder ()
 {
-	function reference (file)
-	{
-		const path = relative(
-			dirname(entrypoint), file
-		);
-
-		// Mark local file paths as relative so Bun doesn't
-		// treat them as package names.
-		return path.startsWith('.') ? path : `./${path}`;
-	}
-
 	return {
 
-		asset (file)
+		asset (asset)
 		{
-			return reference(
-				join(srcdir, file)
-			);
+			return './' + posix.join(srcdir, asset);
 		},
 
 		image (image)
 		{
-			return reference(
-				join(datadir, 'images', image)
-			);
+			return './' + posix.join(datadir, 'images', image);
 		}
 	};
 }
@@ -95,6 +77,8 @@ async function renderPages (pages)
 	const entrypoints = [],
 	      files       = {};
 
+	const paths = createPathBuilder();
+
 	for (
 		const name of Object.keys(pages)
 	)
@@ -115,13 +99,11 @@ async function renderPages (pages)
 			);
 		}
 
-		const entrypoint = resolve(path);
+		files[path] = await minifyHtml(
+			template.renderForWeb(model, paths)
+		);
 
-		files[entrypoint] = await minifyHtml(template.renderForWeb(
-			model, createPathBuilder(entrypoint)
-		));
-
-		entrypoints.push(entrypoint);
+		entrypoints.push(path);
 	}
 
 	await Bun.build({
