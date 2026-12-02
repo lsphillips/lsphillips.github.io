@@ -145,6 +145,7 @@ async function renderPages (pages)
 		outdir,
 		target : 'browser',
 		format : 'esm',
+		root   : resolve('.'),
 		minify : true,
 		naming : {
 			entry : '[dir]/[name].[ext]',
