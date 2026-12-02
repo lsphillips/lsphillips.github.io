@@ -21,7 +21,8 @@
 		"lint" : "oxlint",
         "lint:fix" : "oxlint --fix",
 		"build" : "bun build.js",
-        "develop" : "bun develop.js"
+        "develop" : "bun develop.js",
+        "obfuscate" : "bun obfuscate.js"
 	},
 
 	"repository" :

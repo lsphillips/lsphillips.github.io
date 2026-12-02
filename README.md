@@ -10,6 +10,14 @@ Page content is stored in YAML files in the [data](data) directory. The [build s
 
 If a page requires an image, then the image file should be put in the [data/images](data/images) directory. The image paths in the data files should be relative to that directory, for example if the image is at `data/images/avatar.png` then the path should be just `avatar.png`.
 
+### Email Obfuscation
+
+To help mitigate against email scraping, the contact email address is expected to be obfuscated. To obfuscate an email address for the data files, run this command:
+
+``` bash
+bun run obfuscate {email}
+```
+
 ## Development
 
 > [!NOTE]
