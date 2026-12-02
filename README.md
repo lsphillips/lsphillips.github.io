@@ -58,17 +58,9 @@ The website is hosted through GitHub Pages. The [Build](.github/workflows/build.
 
 The `lsphillips.com` apex domain has `A` records pointing to the following GitHub IP addresses:
 
-  - `185.199.108.153`
-  - `185.199.109.153`
-  - `185.199.110.153`
-  - `185.199.111.153`
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
 
 It also has a `CNAME` record pointing the `www` subdomain to `lsphillips.github.io`.
-
-### Routes
-
-Some routes are seperate deployments; managed in different repositories. Those routes are:
-
-| Routes            | Repository                       |
-| ----------------- | -------------------------------- |
-| `/cv`             | https://github.com/lsphillips/cv |
