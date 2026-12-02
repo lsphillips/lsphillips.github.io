@@ -1,6 +1,6 @@
 import {
 	toSchemalessUrl
-} from '../helpers/string.js';
+} from '../common/helpers/string.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

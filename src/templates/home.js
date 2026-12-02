@@ -1,3 +1,7 @@
+import * as head from './common/head.js';
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 export function renderForWeb ({
 	name,
 	title,
@@ -8,36 +12,16 @@ export function renderForWeb ({
 	seo
 }, paths)
 {
-	const keywords = seo.keywords.join(',');
-
 	return `<!DOCTYPE html>
 
 	<html>
 
-		<head>
-
-			<title>
-				${ name } - ${ title }
-			</title>
-
-			<meta charset="utf-8" />
-
-			<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-			<link rel="icon" href="${ paths.asset('favicons/32x32.png') }" sizes="32x32" />
-			<link rel="icon" href="${ paths.asset('favicons/128x128.png') }" sizes="128x128" />
-			<link rel="icon" href="${ paths.asset('favicons/192x192.png') }" sizes="192x192" />
-			<link rel="icon" href="${ paths.asset('favicons/512x512.png') }" sizes="512x512" />
-
-			<link rel="apple-touch-icon" href="${ paths.asset('favicons/180x180.png') }" />
-
-			<meta name="description" content="${ seo.description }" />
-
-			<meta name="keywords" content="${ keywords }" />
-
-			<link href="${ paths.asset('styles/home.css') }" rel="stylesheet" />
-
-		</head>
+		${ head.renderForWeb({
+			title       : `${name} - ${title}`,
+			stylesheet  : 'styles/home.css',
+			keywords    : seo.keywords,
+			description : seo.description
+		}, paths) }
 
 		<body class="page">
 

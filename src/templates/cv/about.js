@@ -1,6 +1,6 @@
 import {
 	toHtml
-} from '../helpers/markdown.js';
+} from '../common/helpers/markdown.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

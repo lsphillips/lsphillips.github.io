@@ -1,3 +1,4 @@
+import * as head       from './common/head.js';
 import * as header     from './cv/header.js';
 import * as about      from './cv/about.js';
 import * as skills     from './cv/skills.js';
@@ -10,36 +11,16 @@ import * as interests  from './cv/interests.js';
 
 export function renderForWeb (cv, paths)
 {
-	const keywords = cv.person.keywords.join(',');
-
 	return `<!DOCTYPE html>
 
 	<html>
 
-		<head>
-
-			<title>
-				${ cv.person.name } - ${ cv.person.tagline }
-			</title>
-
-			<meta charset="utf-8" />
-
-			<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-			<link rel="icon" href="${ paths.asset('favicons/32x32.png') }" sizes="32x32" />
-			<link rel="icon" href="${ paths.asset('favicons/128x128.png') }" sizes="128x128" />
-			<link rel="icon" href="${ paths.asset('favicons/192x192.png') }" sizes="192x192" />
-			<link rel="icon" href="${ paths.asset('favicons/512x512.png') }" sizes="512x512" />
-
-			<link rel="apple-touch-icon" href="${ paths.asset('favicons/180x180.png') }" />
-
-			<meta name="description" content="${ cv.person.summary }" />
-
-			<meta name="keywords" content="${ keywords }" />
-
-			<link href="${ paths.asset('styles/cv.css') }" rel="stylesheet" />
-
-		</head>
+		${ head.renderForWeb({
+			title       : `${cv.person.name} - ${cv.person.tagline}`,
+			stylesheet  : 'styles/cv.css',
+			keywords    : cv.person.keywords,
+			description : cv.person.summary
+		}, paths) }
 
 		<body class="page">
 

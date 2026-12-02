@@ -1,9 +1,9 @@
 import {
 	toSchemalessUrl
-} from '../helpers/string.js';
+} from '../common/helpers/string.js';
 import {
 	toHtml
-} from '../helpers/markdown.js';
+} from '../common/helpers/markdown.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

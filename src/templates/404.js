@@ -1,3 +1,7 @@
+import * as head from './common/head.js';
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 export function renderForWeb ({
 	title,
 	byline,
@@ -9,26 +13,9 @@ export function renderForWeb ({
 
 	<html>
 
-		<head>
-
-			<title>
-				${ title }
-			</title>
-
-			<meta charset="utf-8" />
-
-			<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-			<link rel="icon" href="${ paths.asset('favicons/32x32.png') }" sizes="32x32" />
-			<link rel="icon" href="${ paths.asset('favicons/128x128.png') }" sizes="128x128" />
-			<link rel="icon" href="${ paths.asset('favicons/192x192.png') }" sizes="192x192" />
-			<link rel="icon" href="${ paths.asset('favicons/512x512.png') }" sizes="512x512" />
-
-			<link rel="apple-touch-icon" href="${ paths.asset('favicons/180x180.png') }" />
-
-			<link href="${ paths.asset('styles/404.css') }" rel="stylesheet" />
-
-		</head>
+		${ head.renderForWeb({
+			title, stylesheet : 'styles/404.css'
+		}, paths) }
 
 		<body class="page">
 
