@@ -56,18 +56,9 @@ async function getData (path)
 {
 	const file = join(datadir, path);
 
-	try
-	{
-		return Bun.YAML.parse(
-			await Bun.file(file).text()
-		);
-	}
-	catch (cause)
-	{
-		throw new Error(`Data file ${path} does not exist or could not be parsed.`, {
-			cause
-		});
-	}
+	return Bun.YAML.parse(
+		await Bun.file(file).text()
+	);
 }
 
 async function minifyHtml (html)
@@ -115,16 +106,10 @@ async function renderPages (pages)
 			template
 		} = pages[name];
 
-		assert(data, `Page ${name} must have a data file.`);
-		assert(path, `Page ${name} must have a web path.`);
-		assert(template?.renderForWeb, `Page ${name} must have a template that renders for the web.`);
-
 		const model = await getData(data);
 
 		if (llmPath)
 		{
-			assert(template?.renderForLlms, `Page ${name} must have a template that renders for LLMs.`);
-
 			await Bun.write(
 				join(outdir, llmPath), template.renderForLlms(model)
 			);
@@ -145,10 +130,9 @@ async function renderPages (pages)
 		outdir,
 		target : 'browser',
 		format : 'esm',
-		root   : resolve('.'),
 		minify : true,
 		naming : {
-			entry : '[dir]/[name].[ext]',
+			entry : `[dir]/[name].[ext]`,
 			chunk : '[hash].[ext]',
 			asset : '[hash].[ext]'
 		},
