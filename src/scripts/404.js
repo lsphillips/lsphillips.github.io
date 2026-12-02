@@ -1,6 +1,6 @@
 import {
 	marquee
-} from './marquee.js';
+} from './shared/marquee.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

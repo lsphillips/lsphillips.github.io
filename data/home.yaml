@@ -13,8 +13,8 @@ links:
   github: https://github.com/lsphillips
   linkedin: https://linkedin.com/in/lukesphillips
   cv:
-    web: https://www.lsphillips.com/cv/
-    llm: https://www.lsphillips.com/cv/index.html.md
+    web: /cv
+    llm: /cv.md
 seo:
   keywords:
     - Luke Phillips

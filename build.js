@@ -4,19 +4,14 @@ import {
 	relative,
 	resolve
 } from 'node:path';
+import assert from 'node:assert/strict';
 import {
 	rm
 } from 'node:fs/promises';
 import * as nano from 'htmlnano';
-import {
-	renderHomePage
-} from './src/templates/home.js';
-import {
-	render404Page
-} from './src/templates/404.js';
-import {
-	renderLlmsTxt
-} from './src/templates/llms.js';
+import * as home from './src/templates/home.js';
+import * as notFound from './src/templates/404.js';
+import * as cv from './src/templates/cv.js';
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -57,13 +52,22 @@ function createPathBuilder (entrypoint)
 	};
 }
 
-async function getData (name)
+async function getData (path)
 {
-	const file = join(datadir, `${name}.yaml`);
+	const file = join(datadir, path);
 
-	return Bun.YAML.parse(
-		await Bun.file(file).text()
-	);
+	try
+	{
+		return Bun.YAML.parse(
+			await Bun.file(file).text()
+		);
+	}
+	catch (cause)
+	{
+		throw new Error(`Data file ${path} does not exist or could not be parsed.`, {
+			cause
+		});
+	}
 }
 
 async function minifyHtml (html)
@@ -95,17 +99,41 @@ async function minifyHtml (html)
 	return result.html;
 }
 
-async function renderHtmlPages (pages)
+async function renderPages (pages)
 {
 	const entrypoints = [],
 	      files       = {};
 
-	for (const { name, path, template } of pages)
+	for (
+		const name of Object.keys(pages)
+	)
 	{
-		let entrypoint = resolve(`${path}.html`);
+		const {
+			data,
+			path,
+			llmPath,
+			template
+		} = pages[name];
 
-		files[entrypoint] = await minifyHtml(template(
-			await getData(name), createPathBuilder(entrypoint)
+		assert(data, `Page ${name} must have a data file.`);
+		assert(path, `Page ${name} must have a web path.`);
+		assert(template?.renderForWeb, `Page ${name} must have a template that renders for the web.`);
+
+		const model = await getData(data);
+
+		if (llmPath)
+		{
+			assert(template?.renderForLlms, `Page ${name} must have a template that renders for LLMs.`);
+
+			await Bun.write(
+				join(outdir, llmPath), template.renderForLlms(model)
+			);
+		}
+
+		const entrypoint = resolve(path);
+
+		files[entrypoint] = await minifyHtml(template.renderForWeb(
+			model, createPathBuilder(entrypoint)
 		));
 
 		entrypoints.push(entrypoint);
@@ -127,17 +155,6 @@ async function renderHtmlPages (pages)
 	});
 }
 
-async function renderRobotFiles ()
-{
-	const text = renderLlmsTxt(
-		await getData('home')
-	);
-
-	await Bun.write(
-		join(outdir, 'llms.txt'), text
-	);
-}
-
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 console.log('Cleaning up existing website build...');
@@ -147,15 +164,26 @@ await rm(outdir, {
 	force     : true
 });
 
-console.log('Rendering HTML pages...');
+console.log('Rendering pages...');
 
-await renderHtmlPages([
-	{ name : 'home', path : 'index', template : renderHomePage },
-	{ name : '404',  path : '404',   template : render404Page }
-]);
-
-console.log('Rendering robot files...')
-
-await renderRobotFiles();
+await renderPages({
+	'home' : {
+		data     : 'home.yaml',
+		path     : 'index.html',
+		llmPath  : 'llms.txt',
+		template : home
+	},
+	'cv' : {
+		data     : 'cv.yaml',
+		path     : 'cv/index.html',
+		llmPath  : 'cv.md',
+		template : cv
+	},
+	'404' : {
+		data     : '404.yaml',
+		path     : '404.html',
+		template : notFound
+	}
+});
 
 console.log('Website built successfully.');

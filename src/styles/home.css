@@ -1,5 +1,5 @@
-@import 'page.css';
-@import 'marquee.css';
+@import './default/page.css';
+@import './default/marquee.css';
 
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 

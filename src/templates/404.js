@@ -1,4 +1,4 @@
-export function render404Page ({
+export function renderForWeb ({
 	title,
 	byline,
 	excuses,

@@ -1,0 +1,236 @@
+person:
+  name: Luke S. Phillips
+  tagline: Software Engineer in London, United Kingdom
+  keywords:
+    - Luke Phillips
+    - United Kingdom
+    - London
+    - Software Engineer
+    - Web Developer
+    - Programmer
+  summary: A full stack software engineer based in London who loves JavaScript and has a strong interest in serverless technologies.
+  avatar: avatar.png
+  introduction: |
+    I am an ambitious problem solver and full stack developer who's a keen learner and likes to know how things work. I continually evaluate and refine my skills so that I can stay at the cutting edge in all aspects of development whilst contributing to open source along the way.
+
+contact:
+  email: =Q3YhRnbvNWX0F2Wt92YdR3bkt1cwlGbslGawNHb
+  linkedin: https://linkedin.com/in/lukesphillips
+  github: https://github.com/lsphillips
+
+skills:
+
+  - name: Back-End Web Development
+    level: Expert
+    buzzwords:
+      - Node.js
+      - PHP
+      - .NET Core
+      - MySQL
+      - PostgreSQL
+      - S3
+      - DynamoDB
+      - Lambda
+      - SNS/SQS
+      - REST
+      - TDD
+      - Serverless
+      - Kafka
+      - Redpanda Connect
+    description: |
+      Solid understanding of HTTP and back-end development. Experienced in designing and developing performant, scalable and cost-effective applications by leveraging various cloud technologies to employ microservice and event based architectures.
+
+  - name: Front-End Web Development
+    level: Expert
+    buzzwords:
+      - HTML5
+      - CSS
+      - JavaScript
+      - Less
+      - Tailwind
+      - TypeScript
+      - Webpack
+      - ESBuild
+      - Module Federation
+      - React
+      - Vue
+      - Lit
+      - WebGL
+      - Jamstack
+    description: |
+      Extensive experience with developing accessible and responsive web applications; leveraging data-binding and other cutting edge technologies to deliver impressive application-like experiences to users on all platforms. I also have extensive experience with employing micro-frontend architectures to produce cohesive web applications that are implemented by multiple independent teams.
+
+  - name: Developer Operations
+    level: Expert
+    buzzwords:
+      - AWS
+      - GitHub Actions
+      - Docker
+      - Git
+      - StatsD
+      - Prometheus
+      - Grafana
+      - OpenTelemetry
+      - Terraform
+      - Kubernetes
+      - Argo
+    description: |
+      Experienced with continuous integration and continuous deployment practices with a strong interest in cloud services and scalable & distributed architecture.
+
+  - name: AI Development
+    level: Proficient
+    buzzwords:
+      - MCP
+      - A2A
+      - Claude
+      - Google ADK
+      - AWS Bedrock AgentCore
+      - LiteLLM
+    description: |
+      My learning focus has been on AI architecture, with an emphasis on exposing functionality to LLMs to enable agentic behavior. I'm also actively experimenting with tools such as OpenCode, Herdr and Hermes Agent to improve my development workflows whilst working on my own library of skills.
+
+jobs:
+
+  - title: Platform Staff Engineer
+    company: Just Eat Takeaway
+    logo: brands/just-eat-takeaway.png
+    started: 2025-10-01
+    projects:
+      - name: JET Dev CLI
+        summary: Designed and implemented the first version of JET's platform CLI, providing engineers and AI agents with a unified interface to platform capabilities, including service discovery, documentation search, deployments, and developer tooling setup. I architected the CLI to support distributed ownership of capabilities across platform teams.
+      - name: LLM Gateway
+        summary: Collaborated in a lean team to deliver an LLM Gateway in just one month, aiming to reduce our reliance on third-party AI tooling such as GitHub Copilot and Claude. Built on LiteLLM that unifies access to multiple LLM providers, with a custom budget management portal and integrations for IDEs and AI agent harnesses, enabling frictionless adoption, cost control, and attribution of inference usage to individual work items (e.g. Jira tickets).
+    description: |
+      Working across multiple platform teams spanning AI agent infrastructure, developer experience, and software deployment, providing technical leadership and architectural direction. Operating across both hands-on delivery and strategic initiatives, from rapidly developing self-service AI infrastructure and LLM tooling to driving the modernisation of our CI/CD system to increase deployment throughput and to encourage wider adoption of continuous delivery practices.
+
+  - title: Staff Engineer
+    company: Just Eat Takeaway
+    logo: brands/just-eat-takeaway.png
+    started: 2022-07-01
+    finished: 2025-10-01
+    projects:
+      - name: Team Domain Reorganization
+        summary: This project was the first challenge I tackled as a Staff Engineer. The teams were slowed by heavy cross-dependencies caused by fragmented ownership across multiple domains. I proposed a model where each team fully owned a single domain, including structured handover plans. I then partnered with the Engineering Manager to secure leadership support and dedicated time to execute the transition.
+      - name: One App
+        summary: I contributed to the first phase of consolidating the Just Eat and Takeaway platforms that aims to provide a single customer experience across all markets while maintaining the existing back-office systems. I designed transitional components that ensured changes made to restaurants on the Takeaway platform appeared on the Just Eat platform; utilizing emerging technologies at the company such as Kafka and Kafka Connect.
+      - name: One Backoffice
+        summary: Following the One App initiative, I led the transition from a transitional architecture to a single back-office system for my domains, I designed and documented Strangler Fig-based migration plans with anti-corruption layers and aligned with stakeholders to deliver the changes in steps that wouldn't disrupt our dependent systems.
+    description: |
+      Led six cross-functional teams delivering products across three technical platforms in the UK, Canada, and the Netherlands; collectively these teams are responsible for partner core data, availability, reachability, verification (KYC & KYB), signup/onboarding and various support tooling.
+
+      I acted as a cross-domain technical leader, collaborating with engineering and product to design and deliver cross-domain features to the platform. This regularly involved authoring and presenting design documents and ADRs to stakeholders and engineering hubs to drive alignment and decision-making. I partnered closely with engineering managers, principal engineers and product owners to shape technical plans and roadmaps, playing a pivotal role in a high-priority platform consolidation initiative.
+
+      I mentored senior and mid-level engineers, guiding solution design in line with company best practices, such as Goldilocks service design and the use of ECST. I delivered multiple proof-of-concepts to address emerging challenges facing my teams, such as enabling Salesforce to consume platform events via Redpanda Connect and proposing a mono-repo strategy to consolidate a growing number of nano-services into more manageable Goldilocks services. I would often evangelize these ideas further beyond my immediate domain, working with guilds (some of which I chaired) and architecture hubs to convert proofs-of-concept into company-wide guidance and documentation, accelerating delivery across the organization.
+
+  - title: Senior Engineer
+    company: Just Eat Takeaway
+    logo: brands/just-eat-takeaway.png
+    started: 2017-06-01
+    finished: 2022-07-01
+    projects:
+      - name: Restaurant Performance
+        summary: I played a key role in developing an event-driven system that aggregated partner order and review data from across the platform to generate a performance score. This score was easily accessible by partners via a dashboard that included improvement recommendations while also affecting the partner's search ranking.
+      - name: Just Log
+        summary: As the lead contributor, I supported the development of a lightweight and extensible JavaScript library for logging. This library enables quick and easy pushing of logs to multiple sources, including Just Eat's ELK stack. I also provided valuable support teams across the business, ensuring successful implementation of the library.
+      - name: Orderpad Lite
+        summary: I was the lead engineer for a progressive web application, I enabled restaurants to continue taking orders even when they experienced Orderpad hardware issues. I was selected for this project due to my extensive front-end experience and was able to deliver a viable product within a month, complete with a comprehensive test suite and hand-over documentation.
+      - name: Restaurant Creation Service
+        summary: I designed an event-driven service that orchestrates the setup of new restaurants joining the platform, greatly reducing manual effort in the onboarding process while ensuring they conform to compliance checks before activation. Utilizing serverless technology, the service is extensible and allows for efficient development of new quality gates and market-specific flows.
+    description: |
+      As a senior full-stack engineer, I contributed to multiple autonomous teams building products on the AWS platform before becoming the tech lead for the team responsible for restaurant information, scheduled availability, and delivery areas, which was central to many critical business processes.
+
+      In this role, I was the team's technical point of contact and was responsible for taking business requirements and designing scalable solutions. I worked with my team to build, test, deploy, and support these solutions in production. In addition, I managed the team's technical debt backlog and on-call rota.
+
+      I emphasized open communication, fostering an environment where anyone in the team could get involved in a problem. I also enjoyed sharing my newfound knowledge that I gained from being an active participant in guilds with the team through presentations, tech demos, and direct mentoring, encouraging others to do the same.
+
+  - title: Web Developer
+    company: Channel 4
+    logo: brands/channel4.png
+    started: 2013-06-01
+    finished: 2017-06-01
+    projects:
+      - name: Channel4.com
+        summary: I lead the development on the responsive redesign of the Channel4.com website. This involved migrating away from a monolithic Java application to smaller more manageable applications written using Node.js that consumed Channel 4's central web services.
+      - name: Font Delivery Service
+        summary: A Node.js service that hosts and delivers the Channel 4 fonts to all of our web-based clients as securely as possible. Starting as a personal project, it replaced a 3rd party service called FontDeck, saving Channel 4 £15,000 a year.
+      - name: Chromecast
+        summary: Liaised with Google to create the Chromecast receiver and the sender for the Channel 4 website.
+    description: |
+      Worked as a full stack web developer in an agile team; building and testing highly accessible, responsive and cross platform web applications on the All 4 platform.
+
+  - title: Engineering Intern
+    company: Channel 4
+    logo: brands/channel4.png
+    started: 2010-09-01
+    finished: 2013-05-01
+    projects:
+      - name: 4oD
+        summary: I was put on the 4oD team to develop the front end of the the 2011 refresh of the 4oD website.
+      - name: 4Emergencies
+        summary: An SMS-based emergency notification system, built in C# .NET and MS SQL, allowing the HR department to ask for the status of all employees with a single SMS message or email.
+    description: |
+      Whilst studying at the University of Westminster, I was an intern at Channel 4 where I focused on integrating University modules into the workplace whilst working on projects for the business.
+
+qualifications:
+
+  - name: BEng Software Engineering (First Class Honours)
+    school: University of Westminster
+    started: 2010-09-01
+    completed: 2013-05-01
+    description: |
+      I had received the School of Electronics and Computer Science Achievement Award for 3 consecutive years; an award given to students who have performed particularly well in their studies.
+
+      For my final year project, I produced a JavaScript library that emulated the OpenGL 2.x specification using WebGL powered by a flexible GLSL shader.
+
+projects:
+
+  - name: Home TRMNL
+    url: https://github.com/lsphillips/home-trmnl
+    description: |
+      A headless BYOS (Bring Your Own Server) implementation for [TRMNL](https://usetrmnl.com/) devices. Originally built for my own use, I'm in the process of generalizing it for anyone to use.
+
+  - name: BPS
+    url: https://github.com/lsphillips/bps
+    description: |
+      A library and CLI tool for creating and applying BPS (Binary Patching System) patches.
+
+  - name: Vintage Tea Party
+    url: https://vintageteaparty.co
+    description: |
+      A project to support a friend's small business. A responsive website hosted for free in GitLab that employs a Jamstack architecture; utilizing web components powered by Lit for progressive enhancements and Netlify CMS for user friendly content management.
+
+  - name: WaitForTheElement
+    url: https://github.com/lsphillips/wait-for-the-element
+    description: |
+      A utility that will fetch an element by waiting for it to exist.
+
+  - name: YouAreCancelled
+    url: https://github.com/lsphillips/you-are-cancelled
+    description: |
+      An implementation of the cooperative cancellation model that is heavily inspired by the .NET implementation.
+
+  - name: Crumble
+    url: https://github.com/lsphillips/crumble
+    description: |
+      A RFC-6265 compliant library that makes reading and writing cookies easy.
+
+  - name: Log2stream
+    url: https://github.com/lsphillips/log2stream
+    description: |
+      A Node.js logging library with an interface inspired by Log4j but removes the concepts of appenders and layouts in favour of streams.
+
+  - name: KoCo
+    url: https://github.com/lsphillips/ko-co
+    description: |
+      Adds support for the Konami Code to your website; making your website automatically cool.
+
+interests:
+  hobbies:
+    - Badminton
+    - Board Games
+    - Coding
+    - Home Automation
+    - Japanese Culture
+    - Video Games
+  summary: |
+    Outside the workplace, I enjoy coding, tinkering with my Raspberry Pis, partner-proofing my smart home automation and pointlessly tweaking my Arch Linux setup. Away from the computer I enjoy playing board games, treating my Guinea Pigs like royalty, playing Badminton and traveling to Japan whenever I get the chance as I love to explore their culture.
