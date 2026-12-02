@@ -21,7 +21,7 @@ bun run obfuscate {email}
 ## Development
 
 > [!NOTE]
-> You will need [Bun](https://bun.sh/) installed (CI uses v1.4.2).
+> You will need [Bun](https://bun.sh/) installed (CI uses v1.4.5).
 
 Install dependencies with:
 
