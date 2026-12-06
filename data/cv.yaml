@@ -189,25 +189,20 @@ projects:
     description: |
       A headless BYOS (Bring Your Own Server) implementation for [TRMNL](https://usetrmnl.com/) devices. Originally built for my own use, I'm in the process of generalizing it for anyone to use.
 
-  - name: BPS
-    url: https://github.com/lsphillips/bps
-    description: |
-      A library and CLI tool for creating and applying BPS (Binary Patching System) patches.
-
   - name: Vintage Tea Party
     url: https://vintageteaparty.co
     description: |
       A project to support a friend's small business. A responsive website hosted for free in GitLab that employs a Jamstack architecture; utilizing web components powered by Lit for progressive enhancements and Netlify CMS for user friendly content management.
 
+  - name: BPS
+    url: https://github.com/lsphillips/bps
+    description: |
+      A library and CLI tool for creating and applying BPS (Binary Patching System) patches.
+
   - name: WaitForTheElement
     url: https://github.com/lsphillips/wait-for-the-element
     description: |
       A utility that will fetch an element by waiting for it to exist.
-
-  - name: YouAreCancelled
-    url: https://github.com/lsphillips/you-are-cancelled
-    description: |
-      An implementation of the cooperative cancellation model that is heavily inspired by the .NET implementation.
 
   - name: Crumble
     url: https://github.com/lsphillips/crumble
