@@ -11,7 +11,7 @@
 
 	"devDependencies" :
 	{
-        "oxlint" : "1.94.0",
+        "oxlint" : "1.96.0",
         "htmlnano" : "3.7.0",
         "markdown-it" : "15.0.3"
 	},
